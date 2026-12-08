@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>창동 거리 메타버스 (체험판)</title>
+<link rel="stylesheet" href="./src/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="창동 거리 3D 화면"></canvas>
+
+<!-- 왼쪽 위: 위치, 시간, 날씨 -->
+<div id="hud-info" class="hud panel" hidden>
+  <div id="place">창동</div>
+  <div id="status">불러오는 중</div>
+</div>
+
+<!-- 오른쪽 위: 미니맵과 버튼 -->
+<div id="hud-right" class="hud" hidden>
+  <canvas id="minimap" width="300" height="300" aria-label="미니맵. 누르면 거점 목록이 열립니다"></canvas>
+  <div class="row">
+    <button id="btn-places" class="chip" type="button">거점 이동</button>
+    <button id="btn-settings" class="chip" type="button">날씨·시간</button>
+    <button id="btn-mute" class="chip" type="button" aria-pressed="false">소리 켜짐</button>
+  </div>
+</div>
+
+<!-- 왼쪽 아래: 조이스틱 (터치 기기) -->
+<div id="joy" class="hud" hidden><div id="joy-knob"></div></div>
+
+<!-- 오른쪽 아래: 동작 버튼 -->
+<div id="actions" class="hud" hidden>
+  <button id="act-wave" class="act small" type="button">인사</button>
+  <button id="act-dance" class="act small" type="button">춤</button>
+  <button id="act-sit" class="act" type="button">앉기</button>
+  <button id="act-run" class="act" type="button" aria-pressed="false">달리기</button>
+  <button id="act-jump" class="act big" type="button">점프</button>
+</div>
+
+<div id="keys" class="hud panel" hidden>
+  이동 WASD·방향키 · 달리기 Shift · 점프 Space · 앉기 C · 인사 1 · 춤 2 · 화면 돌리기 마우스 드래그
+</div>
+
+<div id="toast" class="hud panel" hidden></div>
+
+<!-- 거점 이동 -->
+<div id="panel-places" class="sheet" hidden>
+  <div class="sheet-head"><strong>거점 이동</strong><button class="close" type="button" data-close="panel-places">닫기</button></div>
+  <div id="places-list" class="list"></div>
+</div>
+
+<!-- 날씨·시간 미리보기 -->
+<div id="panel-settings" class="sheet" hidden>
+  <div class="sheet-head"><strong>날씨·시간</strong><button class="close" type="button" data-close="panel-settings">닫기</button></div>
+  <p class="hint">기본은 마산합포구의 실제 날씨와 시각입니다. 다른 모습을 미리 볼 수 있습니다.</p>
+  <label>시간
+    <select id="sel-time">
+      <option value="">실제 시각</option>
+      <option value="morning">아침</option>
+      <option value="day">낮</option>
+      <option value="evening">저녁</option>
+      <option value="night">밤</option>
+    </select>
+  </label>
+  <label>날씨
+    <select id="sel-weather">
+      <option value="">실제 날씨</option>
+      <option value="clear">맑음</option>
+      <option value="cloudy">흐림</option>
+      <option value="rain">비</option>
+      <option value="snow">눈</option>
+    </select>
+  </label>
+</div>
+
+<!-- 시작 화면 -->
+<div id="start">
+  <div class="start-card">
+    <p class="eyebrow">체험판</p>
+    <h1>창동 거리 메타버스</h1>
+    <p>마산 창동 상상길에서 출발해 거리를 걸어 보세요. 지금 창동의 실제 날씨와 시각이 그대로 반영됩니다.</p>
+    <button id="btn-start" type="button" disabled>불러오는 중</button>
+    <p class="fine">상상길의 가게는 2022년 거리 모습을 보고 직접 그린 것입니다. 그 밖의 골목 건물은 촬영 전이라 임시 모양입니다.</p>
+    <p id="start-error" class="error" hidden></p>
+  </div>
+</div>
+
+<div id="credit" class="hud" hidden>지도 © OpenStreetMap contributors · 날씨 Open-Meteo</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
